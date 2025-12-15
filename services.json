@@ -1,0 +1,174 @@
+{
+  "services": {
+    "Cart": {
+      "Prod": "https://cart.arwhome.com",
+      "Stage": "https://cart.arwstg.us"
+    },
+    "FrontEnd": {
+      "Prod": "https://myarw.net",
+      "Stage": "https://stage.myarw.net"
+    },
+    "SalesFE": {
+      "Prod": "https://sales.myarw.net/brandsales/new_order",
+      "Stage": "https://stagesales.myarw.net/brandsales/new_order"
+    },
+    "MarketingFE": {
+      "Prod": "https://marketing.myarw.net",
+      "Stage": "https://stagemarketing.myarw.net"
+    },
+    "arwret.com": {
+      "Prod": "https://arwret.com",
+      "Stage": "https://stageret.myarw.net"
+    },
+    "app.arwret.com": {
+      "Prod": "https://app.arwret.com/diversified",
+      "Stage": "https://stageretapp.myarw.net/diversified"
+    },
+    "partner": {
+      "Prod": "https://partner.buyahomeplan.com",
+      "Stage": "https://stagepartner.myarw.net"
+    },
+    "RetFE": {
+      "Prod": "https://arwret.com/partners/diversified",
+      "Stage": "https://stageret.myarw.net/partners/diversified"
+    },
+    "b2bapp.arwret.com": {},
+    "ARW Home Pro": {
+      "Prod": "https://pro.arwhome.com",
+      "Stage": "https://pro.arwstg.us"
+    },
+    "BAHP": {
+      "Prod": "https://app.buyahomeplan.com",
+      "Stage": "https://stageb2bretapp.myarw.net"
+    },
+    "CustomersFE": {
+      "Prod": "https://arwcustomer.com",
+      "Stage": "https://stagecustomers.myarw.net"
+    },
+    "Broker Express": {
+      "dig": {
+        "Prod": "https://arwbroker.us/dig",
+        "Stage": "https://arwbroker.arwstg.us/dig"
+      },
+      "amerispec": {
+        "Prod": "https://arwbroker.us/amerispec",
+        "Stage": "https://arwbroker.arwstg.us/amerispec"
+      },
+      "safestreets": {
+        "Prod": "https://arwbroker.us/safestreets",
+        "Stage": "https://arwbroker.arwstg.us/safestreets"
+      },
+      "utilities+": {
+        "Prod": "https://arwbroker.us/utilities+",
+        "Stage": "https://arwbroker.arwstg.us/utilities+"
+      },
+      "move_concierge": {
+        "Prod": "https://arwbroker.us/moveconcierge",
+        "Stage": "https://arwbroker.arwstg.us/moveconcierge"
+      },
+      "safe_haven": {
+        "Prod": "https://arwbroker.us/safehaven",
+        "Stage": "https://arwbroker.arwstg.us/safehaven"
+      },
+      "transactly": {
+        "Prod": "https://arwbroker.us/transactly",
+        "Stage": "https://arwbroker.arwstg.us/transactly"
+      }
+    },
+    "CDN": {
+      "URL": "https://d2t2497q1bha1q.cloudfront.net/cdn"
+    },
+    "VendorsFE": {
+      "Prod": "https://vendor.myarw.net",
+      "Stage": "https://stagevendor.myarw.net"
+    },
+    "ClaimsFE": {
+      "Prod": "https://claims.myarw.net",
+      "Stage": "https://stageclaims.myarw.net"
+    },
+    "CallsFrontend": {
+      "Prod": "https://calls.myarw.net",
+      "Stage": "https://stagecalls.myarw.net"
+    },
+    "ExecutiveFrontend": {
+      "Prod": "https://executive.myarw.net",
+      "Stage": "https://stageexecutive.myarw.net"
+    },
+    "ITFrontend": {
+      "Prod": "https://it.myarw.net",
+      "Stage": "https://stageit.myarw.net"
+    },
+    "HRFrontend": {
+      "Prod": "https://hr.myarw.net",
+      "Stage": "https://stagehr.myarw.net"
+    }
+  },
+  "partnerCampaigns": {
+    "Utility connect": {
+      "utilityconnect": {
+        "Prod": "https://sales.myarw.net/brandsales/new_order?partner=utilityconnect",
+        "Stage": "https://stagesales.myarw.net/brandsales/new_order?partner=utilityconnect"
+      },
+      "utilityconnect_es": {
+        "Prod": "https://sales.myarw.net/brandsales/new_order?partner=utilityconnect_es",
+        "Stage": "https://stagesales.myarw.net/brandsales/new_order?partner=utilityconnect_es"
+      }
+    },
+    "All my sons": {
+      "allmysons_direct": {
+        "Prod": "https://sales.myarw.net/brandsales/new_order?partner=allmysons_direct",
+        "Stage": "https://stagesales.myarw.net/brandsales/new_order?partner=allmysons_direct"
+      },
+      "allmysons_warm": {
+        "Prod": "https://sales.myarw.net/brandsales/new_order?partner=allmysons_warm",
+        "Stage": "https://stagesales.myarw.net/brandsales/new_order?partner=allmysons_warm"
+      }
+    },
+    "Direct Mail": {
+      "nb_direct_mail": {
+        "Prod": "https://sales.myarw.net/brandsales/new_order?partner=nb_direct_mail",
+        "Stage": "https://stagesales.myarw.net/brandsales/new_order?partner=nb_direct_mail"
+      },
+      "nb_direct_mail_pi": {
+        "Prod": "https://sales.myarw.net/brandsales/new_order?partner=nb_direct_mail_pi",
+        "Stage": "https://stagesales.myarw.net/brandsales/new_order?partner=nb_direct_mail_pi"
+      }
+    },
+    "Good Greek": {
+      "good_greek": {
+        "Prod": "https://sales.myarw.net/brandsales/new_order?partner=good_greek",
+        "Stage": "https://stagesales.myarw.net/brandsales/new_order?partner=good_greek"
+      }
+    },
+    "Safestreets": {
+      "safestreets": {
+        "Prod": "https://sales.myarw.net/brandsales/new_order?partner=safestreets",
+        "Stage": "https://stagesales.myarw.net/brandsales/new_order?partner=safestreets"
+      }
+    },
+    "Move concierge": {
+      "move_concierge": {
+        "Prod": "https://sales.myarw.net/brandsales/new_order?partner=move_concierge",
+        "Stage": "https://stagesales.myarw.net/brandsales/new_order?partner=move_concierge"
+      }
+    },
+    "Safe haven": {
+      "safe_haven": {
+        "Prod": "https://sales.myarw.net/brandsales/new_order?partner=safe_haven",
+        "Stage": "https://stagesales.myarw.net/brandsales/new_order?partner=safe_haven"
+      }
+    },
+    "Transactly": {
+      "transactly": {
+        "Prod": "https://sales.myarw.net/brandsales/new_order?partner=transactly",
+        "Stage": "https://stagesales.myarw.net/brandsales/new_order?partner=transactly"
+      }
+    },
+    "Utilities +": {
+      "utilities": {
+        "Prod": "https://sales.myarw.net/brandsales/new_order?partner=utilities",
+        "Stage": "https://stagesales.myarw.net/brandsales/new_order?partner=utilities"
+      }
+    }
+  }
+}
