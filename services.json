@@ -59,8 +59,8 @@
         "Stage": "https://arwbroker.arwstg.us/safestreets"
       },
       "utilities+": {
-        "Prod": "https://arwbroker.us/utilities+",
-        "Stage": "https://arwbroker.arwstg.us/utilities+"
+        "Prod": "https://arwbroker.us/utilities",
+        "Stage": "https://arwbroker.arwstg.us/utilities"
       },
       "move_concierge": {
         "Prod": "https://arwbroker.us/moveconcierge",
