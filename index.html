@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ARW URLs</title>
+    <style>
+      :root {
+        --bg: #f5f7fa;
+        --text: #1f2937;
+        --accent: #2563eb;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family:
+          Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.45;
+      }
+
+      main {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 28px 20px 36px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 30px;
+        letter-spacing: -0.02em;
+      }
+
+      .toolbar {
+        margin: 12px 0 10px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+
+      #search {
+        width: 100%;
+        border: 1px solid color-mix(in srgb, var(--text) 25%, var(--bg));
+        border-radius: 10px;
+        padding: 11px 12px;
+        color: var(--text);
+        background: #fff;
+        font-size: 15px;
+      }
+
+      #search:focus {
+        outline: 2px solid color-mix(in srgb, var(--accent) 35%, #fff);
+        border-color: var(--accent);
+      }
+
+      .muted {
+        font-size: 14px;
+        margin: 0 0 16px;
+        color: color-mix(in srgb, var(--text) 75%, #fff);
+      }
+
+      .node {
+        border-left: 1px solid color-mix(in srgb, var(--text) 15%, #fff);
+        margin-left: 6px;
+        padding-left: 14px;
+      }
+
+      .branch-title {
+        margin: 14px 0 10px;
+        font-weight: 700;
+        font-size: 15px;
+        color: color-mix(in srgb, var(--text) 88%, #fff);
+      }
+
+      ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .leaf {
+        margin: 8px 0;
+        padding: 10px;
+        border: 1px solid color-mix(in srgb, var(--text) 12%, #fff);
+        border-radius: 10px;
+        background: #fff;
+      }
+
+      .leaf-main {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .leaf-label {
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 0.01em;
+        text-transform: uppercase;
+        color: color-mix(in srgb, var(--text) 70%, #fff);
+      }
+
+      .leaf-url {
+        color: var(--accent);
+        word-break: break-all;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 2px;
+        font-size: 14px;
+        flex: 1 1 360px;
+      }
+
+      button {
+        border: 1px solid color-mix(in srgb, var(--text) 22%, #fff);
+        border-radius: 999px;
+        background: #fff;
+        color: var(--text);
+        cursor: pointer;
+        padding: 5px 10px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      button:hover {
+        border-color: color-mix(in srgb, var(--accent) 55%, #fff);
+        color: var(--accent);
+      }
+
+      .hidden {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>ARW URL Directory</h1>
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search by service, environment, or URL" />
+      </div>
+      <p class="muted" id="status">Loading services...</p>
+      <section id="app"></section>
+    </main>
+
+    <script>
+      const app = document.getElementById("app");
+      const searchInput = document.getElementById("search");
+      const statusEl = document.getElementById("status");
+      let rootData = null;
+
+      function isUrl(value) {
+        return typeof value === "string" && /^https?:\/\//i.test(value);
+      }
+
+      function normalize(value) {
+        return String(value || "").toLowerCase().trim();
+      }
+
+      function matchesSearch(pathParts, label, url, query) {
+        if (!query) return true;
+        const path = pathParts.join(" / ");
+        const haystack = normalize(`${path} ${label} ${url}`);
+        return haystack.includes(query);
+      }
+
+      function createLeafRow(label, url) {
+        const li = document.createElement("li");
+        li.className = "leaf";
+
+        const row = document.createElement("div");
+        row.className = "leaf-main";
+
+        const labelEl = document.createElement("span");
+        labelEl.className = "leaf-label";
+        labelEl.textContent = `${label}:`;
+
+        const link = document.createElement("a");
+        link.className = "leaf-url";
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = url;
+
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.textContent = "Copy";
+        copyBtn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(url);
+            copyBtn.textContent = "Copied";
+            setTimeout(() => {
+              copyBtn.textContent = "Copy";
+            }, 900);
+          } catch {
+            copyBtn.textContent = "Failed";
+            setTimeout(() => {
+              copyBtn.textContent = "Copy";
+            }, 900);
+          }
+        });
+
+        row.append(labelEl, link, copyBtn);
+        li.appendChild(row);
+        return li;
+      }
+
+      function renderNode(node, pathParts, query) {
+        if (!node || typeof node !== "object") return null;
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "node";
+
+        const ul = document.createElement("ul");
+        let hasVisibleContent = false;
+
+        Object.entries(node).forEach(([key, value]) => {
+          if (isUrl(value)) {
+            if (!matchesSearch(pathParts, key, value, query)) return;
+            ul.appendChild(createLeafRow(key, value));
+            hasVisibleContent = true;
+            return;
+          }
+
+          if (value && typeof value === "object") {
+            const childContainer = document.createElement("div");
+            const title = document.createElement("div");
+            title.className = "branch-title";
+            title.textContent = key;
+
+            const childNode = renderNode(value, [...pathParts, key], query);
+            if (!childNode) return;
+
+            childContainer.append(title, childNode);
+            wrapper.appendChild(childContainer);
+            hasVisibleContent = true;
+          }
+        });
+
+        if (ul.children.length) {
+          wrapper.appendChild(ul);
+        }
+
+        return hasVisibleContent ? wrapper : null;
+      }
+
+      function render() {
+        app.innerHTML = "";
+        if (!rootData) return;
+
+        const query = normalize(searchInput.value);
+        const tree = renderNode(rootData, [], query);
+
+        if (!tree) {
+          statusEl.textContent = "No results for current search.";
+          return;
+        }
+
+        statusEl.textContent = "Click any URL to open in a new tab.";
+        app.appendChild(tree);
+      }
+
+      async function init() {
+        try {
+          const res = await fetch("./services.json");
+          if (!res.ok) throw new Error("Could not load services.json");
+          rootData = await res.json();
+          render();
+        } catch (err) {
+          statusEl.textContent = `${err.message}. Serve this folder with a local server and retry.`;
+        }
+      }
+
+      searchInput.addEventListener("input", render);
+      init();
+    </script>
+  </body>
+  </html>
