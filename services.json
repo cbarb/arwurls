@@ -43,7 +43,7 @@
     },
     "CustomersFE": {
       "Prod": "https://arwcustomer.com",
-      "Stage": "https://stagecustomers.myarw.net"
+      "Stage": "https://stage.arwcustomer.com"
     },
     "Broker Express": {
       "dig": {
@@ -102,6 +102,10 @@
       "Prod": "https://hr.myarw.net",
       "Stage": "https://stagehr.myarw.net"
     }
+  },
+  "ARW Contractor": {
+    "prod": "https://arwcontractor.com/",
+    "stage": "https://arwcontractor.arwstg.us/"
   },
   "partnerCampaigns": {
     "Utility connect": {
