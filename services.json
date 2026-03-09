@@ -45,6 +45,10 @@
       "Prod": "https://arwcustomer.com",
       "Stage": "https://stage.arwcustomer.com"
     },
+    "Dashboard": {
+      "Prod": "https://dashboards.myarw.net/",
+      "Stage": "https://stagedashboards.myarw.net/"
+    },
     "Broker Express": {
       "dig": {
         "Prod": "https://arwbroker.us/dig",
