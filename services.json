@@ -4,6 +4,10 @@
       "Prod": "https://cart.arwhome.com",
       "Stage": "https://cart.arwstg.us"
     },
+    "ARWCareers": {
+      "Prod":"https://arwcareers.us",
+      "Stage":"https://arwcareers.arwstg.us/"
+    },
     "FrontEnd": {
       "Prod": "https://myarw.net",
       "Stage": "https://stage.myarw.net"
